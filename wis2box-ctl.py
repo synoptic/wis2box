@@ -228,9 +228,10 @@ def get_resolved_version() -> str:
 def with_aws_overlay(docker_compose_args: str) -> str:
     """Append the AWS overlay, when the checkout has one.
 
-    Must come after the image-pin file so it genuinely wins the merge: it pins
-    the two patched images by digest, parks MinIO behind a profile that is
-    never enabled, and points web-proxy at S3.
+    Must come after the image-pin file, or the release images override the two
+    patched ones it names. It also parks MinIO behind a profile that is never
+    enabled and points web-proxy at S3. docker-compose.ssl.yml is still added
+    after it, so --ssl is not supported with the overlay.
 
     Every code path that rebuilds the compose file list has to call this.
     Operators are trained on wis2box-ctl.py, so an overlay they must remember
