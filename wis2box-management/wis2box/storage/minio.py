@@ -107,9 +107,9 @@ class MinIOStorage(StorageBase):
                                     secret_key=self.auth['password'],
                                     secure=is_secure)
             else:
-                # No static key configured: use the instance / task role.
-                # minio-py ships an IMDS credential provider, so role-based
-                # credentials do not need the boto3 backend.
+                # No static key: use the AWS instance or task role. env.py
+                # defaults both to MinIO's credentials, so this branch needs
+                # WIS2BOX_STORAGE_USERNAME and _PASSWORD set to empty strings.
                 LOGGER.debug('No storage credentials; using IamAwsProvider')
                 self.client = Minio(endpoint=urlparsed.netloc,
                                     credentials=IamAwsProvider(),
